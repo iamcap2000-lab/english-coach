@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="English Coach">
+<title>English Answer Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg: #F5F4F0;
+  --surface: #FFFFFF;
+  --surface2: #EEECEA;
+  --border: #E0DDD8;
+  --border2: #C8C4BE;
+  --text: #1A1714;
+  --text2: #6B6560;
+  --text3: #9E9890;
+  --accent: #1A3FCC;
+  --accent-bg: #EEF1FF;
+  --accent-text: #1A3FCC;
+  --danger: #D93030;
+  --danger-bg: #FFF0F0;
+  --success: #1A7A4A;
+  --success-bg: #F0FBF4;
+  --warning-bg: #FFFBEB;
+  --warning-text: #92600A;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+html { background: var(--bg); }
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 16px 80px;
+}
+
+/* ── 헤더 ── */
+.header {
+  padding: 52px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-text);
+  background: var(--accent-bg);
+  padding: 4px 10px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+}
+.header h1 {
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.header p {
+  font-size: 14px;
+  color: var(--text2);
+  font-weight: 300;
+}
+
+/* ── 섹션 ── */
+.section { margin-bottom: 20px; }
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+/* ── 카드 ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* ── 입력 ── */
+.field { margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
+.field-label {
+  font-size: 12px;
+  color: var(--text2);
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 70px; gap: 10px; }
+
+input[type=text], input[type=password], textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  outline: none;
+  -webkit-appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(26,63,204,0.1);
+  background: var(--surface);
+}
+input::placeholder, textarea::placeholder { color: var(--text3); font-size: 14px; }
+textarea { resize: none; min-height: 70px; line-height: 1.5; }
+
+/* ── API 키 저장 행 ── */
+.api-row { display: flex; gap: 8px; align-items: stretch; }
+.api-row input { flex: 1; }
+
+/* ── 톤 칩 ── */
+.tone-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.tone-chip {
+  padding: 9px 16px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text2);
+  transition: all 0.15s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tone-chip.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ── 버튼 ── */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  border-radius: var(--radius);
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text);
+  transition: all 0.15s;
+  -webkit-appearance: none;
+  width: 100%;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.btn-primary:active { background: #1228A8; }
+
+.btn-save {
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  border-color: rgba(26,63,204,0.2);
+  font-weight: 600;
+  white-space: nowrap;
+  width: auto;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.btn-mic {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.btn-mic.listening {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger);
+  animation: micPulse 1.4s infinite;
+}
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217,48,48,0.25); }
+  50%       { box-shadow: 0 0 0 8px rgba(217,48,48,0); }
+}
+
+.btn-sm {
+  font-size: 13px;
+  padding: 8px 14px;
+  width: auto;
+  border-radius: 8px;
+}
+
+/* ── 질문 표시 ── */
+.q-display {
+  background: var(--accent-bg);
+  border: 1px solid rgba(26,63,204,0.15);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 15px;
+  color: var(--text3);
+  font-style: normal;
+  min-height: 48px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  transition: all 0.2s;
+}
+.q-display.has-q {
+  color: var(--accent-text);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+
+.input-go { display: flex; gap: 8px; }
+.input-go input { flex: 1; }
+.go-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0 18px;
+  font-size: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-appearance: none;
+  transition: background 0.15s;
+}
+.go-btn:active { background: #1228A8; transform: scale(0.96); }
+
+/* ── 답변 카드 ── */
+.answer-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.answer-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.answer-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+.answer-label.ok { color: var(--success); }
+.answer-body {
+  padding: 16px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text);
+  white-space: pre-wrap;
+  font-weight: 300;
+}
+.answer-body.loading { color: var(--text3); font-style: italic; }
+.answer-body.error   { color: var(--danger); font-size: 14px; line-height: 1.7; }
+.tip-bar {
+  padding: 12px 16px;
+  background: var(--warning-bg);
+  border-top: 1px solid #FDE68A;
+  font-size: 13px;
+  color: var(--warning-text);
+  line-height: 1.6;
+}
+.answer-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+}
+
+/* ── 빈 상태 ── */
+.empty-state {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--text3);
+  font-size: 14px;
+  line-height: 1.8;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.empty-icon { font-size: 32px; display: block; margin-bottom: 10px; }
+
+/* ── 저장됨 뱃지 ── */
+.saved-badge {
+  display: none;
+  font-size: 12px;
+  color: var(--success);
+  background: var(--success-bg);
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-weight: 500;
+}
+.saved-badge.show { display: inline-block; }
+
+/* ── 안내 박스 ── */
+.info-box {
+  background: var(--accent-bg);
+  border: 1px solid rgba(26,63,204,0.15);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--accent-text);
+  line-height: 1.7;
+  margin-top: 10px;
+}
+.info-box a { color: var(--accent); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-badge">✦ Groq 무료 API</div>
+    <h1>English Answer Coach</h1>
+    <p>영어 질문을 말하거나 입력하면 내 정보에 맞는 답변을 제안합니다</p>
+  </div>
+
+  <!-- API 키 -->
+  <div class="section">
+    <div class="section-label">Groq API Key</div>
+    <div class="card">
+      <div class="field-label">
+        API Key
+        <span class="saved-badge" id="saved-badge">✓ 저장됨</span>
+      </div>
+      <div class="api-row" style="margin-bottom:10px;">
+        <input type="password" id="api-key" placeholder="gsk_..." autocomplete="off"
+               oninput="document.getElementById('saved-badge').classList.remove('show')" />
+        <button class="btn btn-save" onclick="saveApiKey()">저장</button>
+      </div>
+      <div class="info-box">
+        🔑 무료 발급: <a href="https://console.groq.com" target="_blank">console.groq.com</a>
+        → API Keys → Create API Key (gsk_... 형식)<br>
+        신용카드 불필요 · 하루 14,400회 무료
+      </div>
+    </div>
+  </div>
+
+  <!-- 내 정보 -->
+  <div class="section">
+    <div class="section-label">내 정보</div>
+    <div class="card">
+      <div class="grid3" style="margin-bottom:12px;">
+        <div>
+          <div class="field-label">이름</div>
+          <input type="text" id="f-name" placeholder="홍길동" />
+        </div>
+        <div>
+          <div class="field-label">직업/직책</div>
+          <input type="text" id="f-job" placeholder="Engineer" />
+        </div>
+        <div>
+          <div class="field-label">경력(년)</div>
+          <input type="text" id="f-exp" placeholder="3" />
+        </div>
+      </div>
+      <div class="grid2" style="margin-bottom:12px;">
+        <div>
+          <div class="field-label">회사/학교</div>
+          <input type="text" id="f-org" placeholder="회사명" />
+        </div>
+        <div>
+          <div class="field-label">핵심 기술</div>
+          <input type="text" id="f-skills" placeholder="Python, Flask..." />
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <div class="field-label">추가 어필 포인트 (선택)</div>
+        <textarea id="f-extra" placeholder="예: 해외 프로젝트 경험, 팀 리더 3년, 수상 이력..."></textarea>
+      </div>
+      <button class="btn" onclick="saveProfile()" id="profile-save-btn">
+        💾 프로필 저장 (다음 방문 시 자동 로드)
+      </button>
+    </div>
+  </div>
+
+  <!-- 답변 톤 -->
+  <div class="section">
+    <div class="section-label">답변 톤</div>
+    <div class="card" style="padding:14px 16px;">
+      <div class="tone-chips" id="tone-chips">
+        <div class="tone-chip active" data-tone="professional">Professional</div>
+        <div class="tone-chip" data-tone="confident">Confident</div>
+        <div class="tone-chip" data-tone="friendly">Friendly</div>
+        <div class="tone-chip" data-tone="concise">Concise</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 질문 입력 -->
+  <div class="section">
+    <div class="section-label">영어 질문</div>
+    <div class="card">
+      <button class="btn btn-mic" id="mic-btn" onclick="toggleMic()">
+        🎤 &nbsp;음성 인식 시작 (영어로 말하기)
+      </button>
+      <div class="q-display" id="q-display">인식된 질문이 여기에 표시됩니다</div>
+      <div class="divider"></div>
+      <div class="field-label" style="margin-bottom:6px;">또는 직접 입력</div>
+      <div class="input-go">
+        <input type="text" id="q-input" placeholder="Tell me about yourself."
+               onkeydown="if(event.key==='Enter'){event.preventDefault();generateAnswer();}" />
+        <button class="go-btn" onclick="generateAnswer()" aria-label="답변 생성">↑</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 답변 -->
+  <div class="section">
+    <div class="section-label">AI 추천 답변</div>
+    <div id="answer-area">
+      <div class="empty-state">
+        <span class="empty-icon">💬</span>
+        음성이나 텍스트로 영어 질문을 입력하면<br>
+        내 정보에 맞춘 영어 답변이 생성됩니다
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+const TONES = {
+  professional: 'formal and professional',
+  confident:    'confident and assertive',
+  friendly:     'warm and friendly',
+  concise:      'concise (2-3 sentences max)'
+};
+let selectedTone = 'professional';
+let recognition = null;
+let isListening  = false;
+
+/* ── 톤 선택 ── */
+document.querySelectorAll('.tone-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.tone-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    selectedTone = chip.dataset.tone;
+  });
+});
+
+/* ── 로컬 저장 ── */
+function saveApiKey() {
+  const key = document.getElementById('api-key').value.trim();
+  if (!key) { alert('API 키를 입력해 주세요.'); return; }
+  localStorage.setItem('groq_key', key);
+  document.getElementById('saved-badge').classList.add('show');
+}
+
+function saveProfile() {
+  const data = {};
+  ['name','job','exp','org','skills','extra'].forEach(k => {
+    data[k] = document.getElementById('f-' + k).value;
+  });
+  localStorage.setItem('coach_profile', JSON.stringify(data));
+  const btn = document.getElementById('profile-save-btn');
+  btn.textContent = '✅ 저장 완료!';
+  setTimeout(() => { btn.textContent = '💾 프로필 저장 (다음 방문 시 자동 로드)'; }, 1800);
+}
+
+function loadSaved() {
+  const key = localStorage.getItem('groq_key');
+  if (key) {
+    document.getElementById('api-key').value = key;
+    document.getElementById('saved-badge').classList.add('show');
+  }
+  try {
+    const p = JSON.parse(localStorage.getItem('coach_profile') || '{}');
+    ['name','job','exp','org','skills','extra'].forEach(k => {
+      if (p[k]) document.getElementById('f-' + k).value = p[k];
+    });
+  } catch(e) {}
+}
+loadSaved();
+
+/* ── 음성 인식 ── */
+function toggleMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    alert('음성 인식을 지원하지 않는 브라우저입니다.\nSafari 최신 버전을 사용해 주세요.');
+    return;
+  }
+  if (isListening) { recognition && recognition.stop(); return; }
+
+  recognition = new SR();
+  recognition.lang = 'en-US';
+  recognition.continuous = false;
+  recognition.interimResults = true;
+
+  recognition.onstart = () => {
+    isListening = true;
+    const btn = document.getElementById('mic-btn');
+    btn.textContent = '⏹  듣는 중... (탭하여 중지)';
+    btn.classList.add('listening');
+  };
+
+  recognition.onresult = e => {
+    let transcript = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      transcript += e.results[i][0].transcript;
+    }
+    const disp = document.getElementById('q-display');
+    disp.textContent = '"' + transcript + '"';
+    disp.classList.add('has-q');
+    if (e.results[e.results.length - 1].isFinal) {
+      generateAnswer(transcript);
+    }
+  };
+
+  recognition.onend = () => {
+    isListening = false;
+    const btn = document.getElementById('mic-btn');
+    btn.textContent = '🎤  음성 인식 시작 (영어로 말하기)';
+    btn.classList.remove('listening');
+  };
+
+  recognition.onerror = e => {
+    recognition.stop();
+    if (e.error === 'not-allowed') {
+      alert('마이크 권한이 필요합니다.\n\n설정 앱 → Safari → 마이크 → 허용');
+    } else {
+      console.error('Speech error:', e.error);
+    }
+  };
+
+  recognition.start();
+}
+
+/* ── 답변 생성 ── */
+async function generateAnswer(question) {
+  const q = question || document.getElementById('q-input').value.trim();
+  if (!q) { alert('질문을 입력하거나 음성으로 말해 주세요.'); return; }
+
+  const apiKey = document.getElementById('api-key').value.trim();
+  if (!apiKey) {
+    alert('Groq API 키를 먼저 입력하고 저장해 주세요.\n무료 발급: console.groq.com');
+    return;
+  }
+
+  if (!question) {
+    const disp = document.getElementById('q-display');
+    disp.textContent = '"' + q + '"';
+    disp.classList.add('has-q');
+  }
+
+  const p = {
+    name:   document.getElementById('f-name').value.trim()   || '(미입력)',
+    job:    document.getElementById('f-job').value.trim()    || '(미입력)',
+    exp:    document.getElementById('f-exp').value.trim(),
+    org:    document.getElementById('f-org').value.trim(),
+    skills: document.getElementById('f-skills').value.trim(),
+    extra:  document.getElementById('f-extra').value.trim(),
+  };
+
+  const toneDesc = TONES[selectedTone];
+
+  document.getElementById('answer-area').innerHTML = `
+    <div class="answer-card">
+      <div class="answer-header">
+        <span class="answer-label">생성 중...</span>
+      </div>
+      <div class="answer-body loading">AI가 답변을 작성하고 있습니다...</div>
+    </div>`;
+
+  const systemMsg =
+    `You are an expert English interview and conversation coach. ` +
+    `Generate a ${toneDesc} English answer tailored to the user's profile. ` +
+    `Return ONLY valid JSON with no markdown, no backticks: ` +
+    `{"answer":"...","tip":"..."} ` +
+    `answer=English response using the person's real details, ` +
+    `tip=SHORT Korean coaching tip (1-2 sentences).`;
+
+  const userMsg =
+    `Question: "${q}"\n\nProfile:\n` +
+    `- Name: ${p.name}\n` +
+    `- Job: ${p.job}` + (p.exp ? ` (${p.exp} years)` : '') + (p.org ? `, at ${p.org}` : '') + '\n' +
+    `- Skills: ${p.skills || 'Not specified'}\n` +
+    (p.extra ? `- Additional: ${p.extra}\n` : '');
+
+  try {
+    const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + apiKey
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        messages: [
+          { role: 'system', content: systemMsg },
+          { role: 'user',   content: userMsg   }
+        ],
+        temperature: 0.7,
+        max_tokens: 600
+      })
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.error?.message || 'HTTP ' + resp.status);
+    }
+
+    const data = await resp.json();
+    let raw = data.choices[0].message.content.trim();
+    raw = raw.replace(/```json|```/g, '').trim();
+
+    let parsed;
+    try { parsed = JSON.parse(raw); }
+    catch(e) { parsed = { answer: raw, tip: '' }; }
+
+    const qShort = q.length > 55 ? q.substring(0, 55) + '…' : q;
+
+    document.getElementById('answer-area').innerHTML = `
+      <div class="answer-card">
+        <div class="answer-header">
+          <span class="answer-label ok">✓ 추천 답변</span>
+          <span style="font-size:12px;color:var(--text3);font-style:italic;">${escHtml(qShort)}</span>
+        </div>
+        <div class="answer-body" id="ans-text">${escHtml(parsed.answer || '답변 생성 실패')}</div>
+        ${parsed.tip ? `<div class="tip-bar">💡 ${escHtml(parsed.tip)}</div>` : ''}
+        <div class="answer-footer">
+          <button class="btn btn-sm" onclick="copyAnswer()">📋 복사</button>
+          <button class="btn btn-sm" onclick="clearAll()">↺ 초기화</button>
+        </div>
+      </div>`;
+
+  } catch(err) {
+    let msg = err.message;
+    let hint = '';
+    if (msg.includes('401') || msg.includes('invalid_api_key')) {
+      hint = '\n\n→ API 키가 올바르지 않습니다. 키를 다시 확인해 주세요.';
+    } else if (msg.includes('429')) {
+      hint = '\n\n→ 요청 한도 초과. 잠시 후 다시 시도해 주세요. (무료: 분당 30회)';
+    } else if (msg.includes('Failed to fetch') || msg.includes('NetworkError')) {
+      hint = '\n\n→ 인터넷 연결을 확인해 주세요.';
+    }
+    document.getElementById('answer-area').innerHTML = `
+      <div class="answer-card">
+        <div class="answer-header">
+          <span class="answer-label" style="color:var(--danger);">오류 발생</span>
+        </div>
+        <div class="answer-body error">${escHtml(msg)}${escHtml(hint)}</div>
+      </div>`;
+  }
+}
+
+function copyAnswer() {
+  const t = document.getElementById('ans-text');
+  if (!t) return;
+  const text = t.textContent;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => flashBtn(event, '✅ 복사됨', '📋 복사'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    flashBtn(event, '✅ 복사됨', '📋 복사');
+  }
+}
+
+function clearAll() {
+  document.getElementById('answer-area').innerHTML = `
+    <div class="empty-state">
+      <span class="empty-icon">💬</span>
+      음성이나 텍스트로 영어 질문을 입력하면<br>내 정보에 맞춘 영어 답변이 생성됩니다
+    </div>`;
+  const d = document.getElementById('q-display');
+  d.textContent = '인식된 질문이 여기에 표시됩니다';
+  d.classList.remove('has-q');
+  document.getElementById('q-input').value = '';
+}
+
+function flashBtn(e, newText, origText) {
+  const btn = e.target.closest('button');
+  btn.textContent = newText;
+  setTimeout(() => btn.textContent = origText, 1600);
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
